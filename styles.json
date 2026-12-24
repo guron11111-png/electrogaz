@@ -88,7 +88,10 @@
     "hours": "График уточняйте по телефону",
     "phone": "+7 (3822) 25-62-58"
   },
-  "messenger": {},
+  "messenger": {
+    "whatsapp": "79521617117",
+    "telegram": "+79521617117"
+  },
   "rating": "4,3",
   "reviewsCount": "19",
   "mapsUrl": "https://yandex.ru/maps/org/elektrogaz/13306016518/",

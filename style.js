@@ -33,7 +33,7 @@
   const setMessage = (t) => { message = t; if (bubble) bubble.textContent = t; };
   const isSlot = (s) => !s || /\{\{/.test(s);
   const digits = (s) => String(s).replace(/\D/g, "");
-  document.addEventListener("click", async (e) => {
+  document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-s-msg]"); if (!a) return;
     e.preventDefault();
     const kind = a.dataset.sMsg;
@@ -41,12 +41,22 @@
       const n = body.dataset.wa; const url = (isSlot(n) ? "https://wa.me/" : "https://wa.me/" + digits(n)) + "?text=" + encodeURIComponent(message);
       window.open(url, "_blank", "noopener"); return;
     }
-    // Telegram и MAX не принимают готовый текст по ссылке: копируем его и открываем чат
-    try { await navigator.clipboard.writeText(message); } catch (_) {}
-    const note = a.closest("form, .s-contacts")?.parentElement?.querySelector("[data-s-copied]") || document.querySelector("[data-s-copied]");
+    // Telegram, MAX и ВКонтакте не принимают готовый текст по ссылке: копируем его и открываем чат/страницу
+    try { const p = navigator.clipboard.writeText(message); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+    let host = a.parentElement;
+    while (host && host !== document.body && !host.querySelector("[data-s-copied]")) host = host.parentElement;
+    const note = host && host !== document.body ? host.querySelector("[data-s-copied]") : null;
     if (note) { note.hidden = false; setTimeout(() => (note.hidden = true), 4000); }
-    const tg = body.dataset.tg; const user = isSlot(tg) ? "" : String(tg).replace(/^@|https?:\/\/t\.me\//g, "");
-    window.open("https://t.me/" + user, "_blank", "noopener");
+    let url = "";
+    if (kind === "max") {
+      const m = body.dataset.max; if (!isSlot(m)) url = /^https?:\/\//.test(m) ? m : "https://max.ru/" + String(m).replace(/^@/, "");
+    } else if (kind === "vk" || kind === "vkontakte") {
+      const v = body.dataset.vk; if (!isSlot(v)) url = /^https?:\/\//.test(v) ? v : "https://vk.ru/" + String(v).replace(/^@/, "");
+    } else {
+      const tg = body.dataset.tg; const user = isSlot(tg) ? "" : String(tg).replace(/^@|https?:\/\/t\.me\//g, "");
+      url = "https://t.me/" + user;
+    }
+    if (url) window.open(url, "_blank", "noopener");
   });
 
   // неразрывные пробелы: сумма не рвётся переносом

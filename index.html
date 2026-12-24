@@ -21,7 +21,7 @@
 </style>
 <link rel="stylesheet" href="style-prod.css">
 <style>.eg-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.eg-photos img{width:100%;aspect-ratio:4/3;display:block;object-fit:contain;background:#171717;border-radius:6px}</style></head>
-<body class="s-prod" id="top" data-wa="{{whatsapp}}" data-tg="" data-max="">
+<body class="s-prod" id="top" data-wa="79521617117" data-tg="+79521617117" data-max="">
 <header class="s-bar" data-s-bar>
   <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Электрогаз</a>
   <div class="s-bar__right">
@@ -48,8 +48,11 @@
       <fieldset><legend>Время</legend><div class="s-chips" data-s-times></div></fieldset>
       <div class="s-bubble" aria-live="polite"><span class="s-bubble__label">Ваше сообщение</span><p data-s-bubble></p></div>
       <div class="s-send">
-        <a class="s-btn s-btn--wide" href="tel:+73822256258">Позвонить для записи</a>
-        
+        <a class="s-btn s-btn--wide" data-s-msg="whatsapp" href="#">Записаться в WhatsApp</a>
+      </div>
+      <div class="s-send">
+        <a class="s-btn s-btn--wide s-btn--ghost" data-s-msg="telegram" href="#">Написать в Telegram</a>
+        <a class="s-btn s-btn--wide s-btn--ghost" href="tel:+73822256258">Позвонить</a>
       </div>
       <p class="s-send__note" data-s-copied hidden>Текст скопирован – вставьте его в чат.</p>
       
@@ -121,10 +124,14 @@
         <div><dt>Часы</dt><dd>График уточняйте по телефону</dd></div>
         <div><dt>Телефон</dt><dd><a href="tel:+73822256258">+7 (3822) 25-62-58</a></dd></div>
       </dl>
-      <div class="s-contacts__actions">
-        <a class="s-btn" href="#widget">Записаться на диагностику</a>
-        <a class="s-btn s-btn--ghost" href="tel:+73822256258">Позвонить для записи</a>
-        
+      <div>
+        <div class="s-contacts__actions">
+          <a class="s-btn" href="#widget">Записаться на диагностику</a>
+          <a class="s-btn s-btn--ghost" data-s-msg="whatsapp" href="#">WhatsApp</a>
+          <a class="s-btn s-btn--ghost" data-s-msg="telegram" href="#">Telegram</a>
+          <a class="s-btn s-btn--ghost" href="tel:+73822256258">Позвонить для записи</a>
+        </div>
+        <p class="s-send__note" data-s-copied hidden>Текст скопирован – вставьте его в чат.</p>
       </div>
     </div>
   </section>
